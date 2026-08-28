@@ -19,7 +19,7 @@ export default function HomePage() {
       description:
         'An Answer Engine Optimization (AEO) and visibility platform designed to analyze, score, and optimize web content for generative AI search engines and LLM indexing pipelines.',
       tags: ['Next.js', 'TypeScript', 'FastAPI', 'OpenAI API', 'Tailwind CSS', 'PostgreSQL'],
-      liveUrl: 'https://pulseflow-aeo.example.com',
+      liveUrl: 'https://www.pulseflowaeo.com/',
       githubUrl: 'https://github.com',
     },
     {
