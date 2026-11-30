@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
 import { getAllPosts } from '@/lib/posts';
+import { siteConfig } from '@/lib/site';
 import { 
   ArrowRight, Code, Layout, Server, Database, 
   Palette, CreditCard, FileText, Bot, ExternalLink, Mail, Globe, FolderGit2,
@@ -20,7 +21,7 @@ export default function HomePage() {
         'An Answer Engine Optimization (AEO) and visibility platform designed to analyze, score, and optimize web content for generative AI search engines and LLM indexing pipelines.',
       tags: ['Next.js', 'TypeScript', 'FastAPI', 'OpenAI API', 'Tailwind CSS', 'PostgreSQL'],
       liveUrl: 'https://www.pulseflowaeo.com/',
-      githubUrl: 'https://github.com',
+      githubUrl: '', // add repo link when public
     },
     {
       title: 'LearnFlow',
@@ -30,19 +31,19 @@ export default function HomePage() {
       description:
         'An interactive learning management system featuring personalized roadmaps, integrated code execution sandboxes, automated assessments, and student progress telemetry.',
       tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Redis', 'Tailwind CSS'],
-      liveUrl: 'https://learnflow.example.com',
-      githubUrl: 'https://github.com',
+      liveUrl: '', // add live link when deployed
+      githubUrl: '', // add repo link when public
     },
     {
-      title: 'ScanFlow App',
-      badge: 'Productivity & Utility',
-      highlight: 'Client-Side OCR',
+      title: 'ScanFlow POS',
+      badge: 'Retail & Inventory',
+      highlight: 'Barcode POS',
       icon: ScanLine,
       description:
-        'A cross-platform intelligent document scanning and asset management application equipped with fast client-side OCR, structured data extraction, and offline capability.',
-      tags: ['Next.js', 'PWA', 'Tesseract.js', 'Supabase', 'Tailwind CSS'],
-      liveUrl: 'https://scanflow.example.com',
-      githubUrl: 'https://github.com',
+        'A multi-store point-of-sale and barcode inventory system with separate cashier and admin roles, fast barcode checkout, stock tracking and sales reporting for retail businesses.',
+      tags: ['Next.js', 'Supabase', 'PostgreSQL', 'Barcode Scanning', 'Tailwind CSS'],
+      liveUrl: 'https://scanflow-nine.vercel.app/',
+      githubUrl: '', // add repo link when public
     },
     {
       title: 'BudgetFlow',
@@ -53,7 +54,7 @@ export default function HomePage() {
         'A full-featured personal finance and budgeting suite supporting multiple tiers of recurring subscriptions, automated Paystack payment processing, expense analytics, and reporting.',
       tags: ['JavaScript', 'Paystack API', 'Node.js', 'Netlify', 'CSS3 / Tailwind'],
       liveUrl: 'https://budgetflow-finance.netlify.app/',
-      githubUrl: 'https://github.com',
+      githubUrl: '', // add repo link when public
     },
     {
       title: 'PDF to Word Converter',
@@ -63,8 +64,8 @@ export default function HomePage() {
       description:
         'A client-side web utility that parses and reconstructs complex PDF layout trees directly into formatted, editable Word (.docx) documents with zero server data storage required.',
       tags: ['JavaScript', 'PDF.js', 'docx.js', 'HTML5 Web Workers', 'Tailwind CSS'],
-      liveUrl: 'https://github.com',
-      githubUrl: 'https://github.com',
+      liveUrl: '', // add live link when deployed
+      githubUrl: '', // add repo link when public
     },
   ];
 
@@ -89,8 +90,8 @@ export default function HomePage() {
             <p className="text-xs text-slate-400 mt-0.5">Production Projects</p>
           </div>
           <div className="p-3.5 bg-slate-900/60 border border-slate-800 rounded-xl">
-            <span className="text-2xl font-bold text-teal-400">100%</span>
-            <p className="text-xs text-slate-400 mt-0.5">Client-Side Privacy</p>
+            <span className="text-2xl font-bold text-teal-400">POS</span>
+            <p className="text-xs text-slate-400 mt-0.5">Retail &amp; Inventory Systems</p>
           </div>
           <div className="p-3.5 bg-slate-900/60 border border-slate-800 rounded-xl col-span-2 sm:col-span-1">
             <span className="text-2xl font-bold text-teal-400">Full Stack</span>
@@ -148,7 +149,7 @@ export default function HomePage() {
             const IconComponent = project.icon;
             return (
               <div
-                key={idx}
+                key={project.title}
                 className="group relative flex flex-col justify-between bg-slate-900/60 border border-slate-800 hover:border-teal-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5"
               >
                 <div>
@@ -182,6 +183,7 @@ export default function HomePage() {
                     ))}
                   </div>
 
+                  {(project.githubUrl || project.liveUrl) && (
                   <div className="flex items-center gap-3">
                     {project.githubUrl && (
                       <a
@@ -206,6 +208,7 @@ export default function HomePage() {
                       </a>
                     )}
                   </div>
+                  )}
                 </div>
               </div>
             );
@@ -258,13 +261,13 @@ export default function HomePage() {
         <ContactForm />
 
         <div className="flex justify-center gap-6 pt-4">
-          <a href="mailto:your.email@example.com" className="text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-2 text-sm font-medium">
+          <a href={`mailto:${siteConfig.email}`} className="text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-2 text-sm font-medium">
             <Mail className="w-4 h-4" /> Email Me
           </a>
-          <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-2 text-sm font-medium">
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-2 text-sm font-medium">
             <FolderGit2 className="w-4 h-4" /> GitHub
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-2 text-sm font-medium">
+          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-2 text-sm font-medium">
             <Globe className="w-4 h-4" /> LinkedIn
           </a>
         </div>

@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
+const WEB3FORMS_KEY = 'f3175226-7228-4669-ad80-8295a3978e55';
+
 export default function ContactForm() {
   const [status, setStatus] = useState('idle'); // idle | loading | success | error
   const [errorMessage, setErrorMessage] = useState('');
@@ -12,13 +14,22 @@ export default function ContactForm() {
     setStatus('loading');
     setErrorMessage('');
 
-    const formData = new FormData(e.currentTarget);
-    
-    // REPLACE THIS WITH YOUR REAL WEB3FORMS ACCESS KEY
-    formData.append('access_key', 'f3175226-7228-4669-ad80-8295a3978e55');
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    // Honeypot: real people never tick this hidden box, bots usually do
+    if (formData.get('botcheck')) {
+      setStatus('success');
+      form.reset();
+      return;
+    }
+
+    // Web3Forms access keys are designed to be public. Override via env if you rotate it.
+    formData.append('access_key', process.env.NEXT_PUBLIC_WEB3FORMS_KEY || WEB3FORMS_KEY);
+    formData.append('subject', 'New message from your portfolio');
+    formData.append('from_name', 'Portfolio Contact Form');
 
     try {
-      // Fixed: Send POST request directly to Web3Forms API
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         body: formData,
@@ -28,12 +39,12 @@ export default function ContactForm() {
 
       if (data.success) {
         setStatus('success');
-        e.target.reset();
+        form.reset();
       } else {
         setStatus('error');
         setErrorMessage(data.message || 'Something went wrong. Please try again.');
       }
-    } catch (err) {
+    } catch {
       setStatus('error');
       setErrorMessage('Network error. Please check your connection.');
     }
@@ -57,6 +68,16 @@ export default function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Spam honeypot (Web3Forms botcheck) - hidden from people and screen readers */}
+          <input
+            type="checkbox"
+            name="botcheck"
+            className="hidden"
+            style={{ display: 'none' }}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
           <div>
             <label htmlFor="name" className="block text-xs font-mono text-slate-300 mb-2">
               Your Name
