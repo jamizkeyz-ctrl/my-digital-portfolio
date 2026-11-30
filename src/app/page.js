@@ -51,9 +51,9 @@ export default function HomePage() {
       highlight: 'Paystack Integrated',
       icon: DollarSign,
       description:
-        'A full-featured personal finance and budgeting suite supporting multiple tiers of recurring subscriptions, automated Paystack payment processing, expense analytics, and reporting.',
-      tags: ['JavaScript', 'Paystack API', 'Node.js', 'Netlify', 'CSS3 / Tailwind'],
-      liveUrl: 'https://budgetflow-finance.netlify.app/',
+        'A multi-currency expense tracker for freelancers and founders: log spending in USD, GBP or NGN, normalise totals with live exchange rates, sync data across devices with Supabase, and upgrade to Premium via Paystack.',
+      tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'Paystack', 'Tailwind CSS'],
+      liveUrl: 'https://budgetflow-finance.vercel.app/',
       githubUrl: '', // add repo link when public
     },
     {
