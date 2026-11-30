@@ -52,13 +52,13 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <main className="max-w-3xl mx-auto px-6 pt-28 pb-16 space-y-8">
-      <Link href="/#articles" className="inline-flex items-center gap-2 text-sm text-teal-400 hover:text-teal-300 transition-colors">
+      <Link href="/#articles" className="inline-flex items-center gap-2 text-sm text-brand-400 hover:text-brand-300 transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to Home
       </Link>
 
       <header className="space-y-3 border-b border-slate-800 pb-8">
         {post.meta.date && (
-          <time dateTime={post.meta.date} className="text-xs font-mono text-teal-400">
+          <time dateTime={post.meta.date} className="text-xs font-mono text-brand-400">
             {post.meta.date}
           </time>
         )}
@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }) {
         )}
       </header>
 
-      <article className="prose prose-invert prose-teal max-w-none leading-relaxed prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-800 prose-a:text-teal-400">
+      <article className="prose prose-invert max-w-none leading-relaxed prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-800 prose-a:text-brand-400">
         <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
           {post.content}
         </ReactMarkdown>

@@ -23,7 +23,7 @@ export default function MobileNav({ links }) {
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="p-2 -mr-2 text-slate-300 hover:text-teal-400 transition-colors"
+        className="p-2 -mr-2 text-slate-300 hover:text-brand-400 transition-colors"
       >
         {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
       </button>
@@ -39,7 +39,7 @@ export default function MobileNav({ links }) {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-slate-300 hover:text-teal-400 border-b border-slate-900 last:border-0 transition-colors"
+                  className="block py-3 text-slate-300 hover:text-brand-400 border-b border-slate-900 last:border-0 transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -49,7 +49,7 @@ export default function MobileNav({ links }) {
               <Link
                 href="/#contact"
                 onClick={() => setOpen(false)}
-                className="block text-center text-sm bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-4 py-2.5 rounded-full transition-all"
+                className="block text-center text-sm bg-brand-500 hover:bg-brand-400 text-slate-950 font-semibold px-4 py-2.5 rounded-full transition-all"
               >
                 Get in Touch
               </Link>

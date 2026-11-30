@@ -73,8 +73,8 @@ export default function HomePage() {
     <main className="max-w-5xl mx-auto px-6 pt-28 space-y-28">
       {/* Hero Section */}
       <section id="about" className="py-12 space-y-6">
-        <span className="inline-block text-teal-400 font-mono text-sm tracking-widest uppercase">
-          Full-Stack &amp; Software Developer
+        <span className="inline-block text-brand-400 font-mono text-sm tracking-widest uppercase">
+          Full-Stack Developer · Founder, {siteConfig.business}
         </span>
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
           Building scalable web applications &amp; intelligent software systems.
@@ -86,21 +86,21 @@ export default function HomePage() {
         {/* Impact Highlights */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 max-w-xl">
           <div className="p-3.5 bg-slate-900/60 border border-slate-800 rounded-xl">
-            <span className="text-2xl font-bold text-teal-400">5+</span>
+            <span className="text-2xl font-bold text-brand-400">5+</span>
             <p className="text-xs text-slate-400 mt-0.5">Production Projects</p>
           </div>
           <div className="p-3.5 bg-slate-900/60 border border-slate-800 rounded-xl">
-            <span className="text-2xl font-bold text-teal-400">POS</span>
+            <span className="text-2xl font-bold text-brand-400">POS</span>
             <p className="text-xs text-slate-400 mt-0.5">Retail &amp; Inventory Systems</p>
           </div>
           <div className="p-3.5 bg-slate-900/60 border border-slate-800 rounded-xl col-span-2 sm:col-span-1">
-            <span className="text-2xl font-bold text-teal-400">Full Stack</span>
+            <span className="text-2xl font-bold text-brand-400">Full Stack</span>
             <p className="text-xs text-slate-400 mt-0.5">Architecture &amp; APIs</p>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-4 pt-4">
-          <a href="#projects" className="inline-flex items-center gap-2 bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-6 py-3 rounded-lg transition-all shadow-lg shadow-teal-500/10">
+          <a href="#projects" className="inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-400 text-slate-950 font-semibold px-6 py-3 rounded-lg transition-all shadow-lg shadow-brand-500/10">
             View Projects <ArrowRight className="w-4 h-4" />
           </a>
           <a href="#contact" className="inline-flex items-center gap-2 border border-slate-700 hover:border-slate-500 text-slate-300 px-6 py-3 rounded-lg transition-all">
@@ -129,7 +129,7 @@ export default function HomePage() {
             const Icon = skill.icon;
             return (
               <div key={index} className="bg-slate-900 border border-slate-800/80 rounded-xl p-4 flex items-center gap-3">
-                <Icon className="text-teal-400 w-5 h-5" />
+                <Icon className="text-brand-400 w-5 h-5" />
                 <span className="font-medium text-slate-200 text-sm">{skill.label}</span>
               </div>
             );
@@ -150,19 +150,19 @@ export default function HomePage() {
             return (
               <div
                 key={project.title}
-                className="group relative flex flex-col justify-between bg-slate-900/60 border border-slate-800 hover:border-teal-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-teal-500/5"
+                className="group relative flex flex-col justify-between bg-slate-900/60 border border-slate-800 hover:border-brand-500/50 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/5"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="p-2.5 bg-slate-800 border border-slate-700/60 rounded-xl text-teal-400 group-hover:scale-105 transition-transform">
+                    <div className="p-2.5 bg-slate-800 border border-slate-700/60 rounded-xl text-brand-400 group-hover:scale-105 transition-transform">
                       <IconComponent className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono text-teal-400 bg-teal-500/10 px-2.5 py-1 rounded-full border border-teal-500/20">
+                    <span className="text-[10px] font-mono text-brand-400 bg-brand-500/10 px-2.5 py-1 rounded-full border border-brand-500/20">
                       {project.highlight}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white group-hover:text-teal-400 transition-colors">
+                  <h3 className="text-lg font-bold text-white group-hover:text-brand-400 transition-colors">
                     {project.title}
                   </h3>
 
@@ -176,7 +176,7 @@ export default function HomePage() {
                     {project.tags.map((tag, tagIdx) => (
                       <span
                         key={tagIdx}
-                        className="text-[10px] font-mono bg-slate-950 text-teal-300/80 px-2 py-0.5 rounded border border-slate-800"
+                        className="text-[10px] font-mono bg-slate-950 text-brand-300/80 px-2 py-0.5 rounded border border-slate-800"
                       >
                         {tag}
                       </span>
@@ -201,7 +201,7 @@ export default function HomePage() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs text-teal-400 hover:text-teal-300 font-medium transition-colors ml-auto"
+                        className="inline-flex items-center gap-1.5 text-xs text-brand-400 hover:text-brand-300 font-medium transition-colors ml-auto"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Live Demo</span>
@@ -233,7 +233,7 @@ export default function HomePage() {
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <h4 className="font-semibold text-slate-200 group-hover:text-teal-400 transition-colors">
+                    <h4 className="font-semibold text-slate-200 group-hover:text-brand-400 transition-colors">
                       {post.meta?.title || post.title}
                     </h4>
                     <p className="text-xs text-slate-400 mt-1">{post.meta?.description || post.description}</p>
@@ -253,7 +253,7 @@ export default function HomePage() {
         <div className="space-y-3">
           <h2 className="text-3xl font-extrabold text-white">Let&apos;s Build Something Together</h2>
           <p className="text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
-            I am available for full-stack engineering roles, freelance software development projects, and technical collaborations. Drop me a line directly below!
+            Through {siteConfig.business}, I take on freelance and client projects — web apps, POS systems and SaaS. I’m also open to full-stack engineering roles and technical collaborations. Drop me a line below!
           </p>
         </div>
 
@@ -261,13 +261,13 @@ export default function HomePage() {
         <ContactForm />
 
         <div className="flex justify-center gap-6 pt-4">
-          <a href={`mailto:${siteConfig.email}`} className="text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-2 text-sm font-medium">
+          <a href={`mailto:${siteConfig.email}`} className="text-slate-400 hover:text-brand-400 transition-colors flex items-center gap-2 text-sm font-medium">
             <Mail className="w-4 h-4" /> Email Me
           </a>
-          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-2 text-sm font-medium">
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-brand-400 transition-colors flex items-center gap-2 text-sm font-medium">
             <FolderGit2 className="w-4 h-4" /> GitHub
           </a>
-          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-teal-400 transition-colors flex items-center gap-2 text-sm font-medium">
+          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-brand-400 transition-colors flex items-center gap-2 text-sm font-medium">
             <Globe className="w-4 h-4" /> LinkedIn
           </a>
         </div>

@@ -54,14 +54,14 @@ export default function ContactForm() {
     <div className="max-w-xl mx-auto text-left bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8">
       {status === 'success' ? (
         <div className="text-center py-8 space-y-3">
-          <CheckCircle2 className="w-12 h-12 text-teal-400 mx-auto" />
+          <CheckCircle2 className="w-12 h-12 text-brand-400 mx-auto" />
           <h3 className="text-xl font-bold text-white">Message Sent!</h3>
           <p className="text-slate-400 text-sm">
             Thanks for reaching out, James will get back to you shortly.
           </p>
           <button
             onClick={() => setStatus('idle')}
-            className="mt-4 text-xs text-teal-400 underline hover:text-teal-300"
+            className="mt-4 text-xs text-brand-400 underline hover:text-brand-300"
           >
             Send another message
           </button>
@@ -88,7 +88,7 @@ export default function ContactForm() {
               name="name"
               required
               placeholder="e.g. Alex Smith"
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-teal-500 transition-colors"
+              className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-brand-500 transition-colors"
             />
           </div>
 
@@ -102,7 +102,7 @@ export default function ContactForm() {
               name="email"
               required
               placeholder="alex@example.com"
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-teal-500 transition-colors"
+              className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-brand-500 transition-colors"
             />
           </div>
 
@@ -116,7 +116,7 @@ export default function ContactForm() {
               required
               rows={4}
               placeholder="Tell me about your project or opportunity..."
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-teal-500 transition-colors resize-none"
+              className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-brand-500 transition-colors resize-none"
             />
           </div>
 
@@ -130,7 +130,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="w-full inline-flex items-center justify-center gap-2 bg-teal-500 hover:bg-teal-400 disabled:bg-teal-500/50 text-slate-950 font-semibold px-6 py-3 rounded-lg transition-all text-sm"
+            className="w-full inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 disabled:bg-brand-500/50 text-slate-950 font-semibold px-6 py-3 rounded-lg transition-all text-sm"
           >
             {status === 'loading' ? (
               <>
